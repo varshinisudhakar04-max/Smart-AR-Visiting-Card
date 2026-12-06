@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/navy_deep">
+
+    <!-- ARCore OpenGL ES SurfaceView (renders ARCore camera feed + 3D anchored card panel) -->
+    <android.opengl.GLSurfaceView
+        android:id="@+id/arSurfaceView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Top AR Status HUD -->
+    <LinearLayout
+        android:id="@+id/layoutArScannerTop"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#88070B19"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="14dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="12dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/btnBackArScanner"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_hud_chip"
+            android:contentDescription="@string/cancel"
+            android:padding="9dp"
+            android:src="@drawable/ic_back"
+            app:tint="@color/text_primary" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvArTrackingStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_cyan_pill"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="5dp"
+                android:text="@string/ar_status_searching"
+                android:textColor="@color/accent_cyan"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvArDbInfo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="4dp"
+                android:text="@string/ar_db_hint"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btnSampleCardPreview"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_hud_chip"
+            android:contentDescription="View Sample Card Target"
+            android:padding="9dp"
+            android:src="@drawable/ic_cards_stack"
+            app:tint="@color/accent_violet_bright" />
+    </LinearLayout>
+
+    <!-- Universal Card Framing Reticle (visible while searching for unregistered cards) -->
+    <FrameLayout
+        android:id="@+id/viewUniversalReticle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="26dp"
+        android:background="@drawable/bg_scanner_frame"
+        app:layout_constraintBottom_toTopOf="@+id/layoutSearchingHint"
+        app:layout_constraintDimensionRatio="1.65:1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/layoutArScannerTop" />
+
+    <!-- Searching Reticle Hint & Universal Scan Trigger (shown only when card is not yet tracked) -->
+    <LinearLayout
+        android:id="@+id/layoutSearchingHint"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/bg_hud_chip"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingHorizontal="18dp"
+        android:paddingVertical="12dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <TextView
+            android:id="@+id/tvSearchingPrompt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/ar_searching_instruction"
+            android:textColor="@color/text_primary"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:text="@string/ar_universal_hint"
+            android:textColor="@color/accent_cyan"
+            android:textSize="11sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnUniversalScanCard"
+            style="@style/Widget.SmartAR.PrimaryButton"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="10dp"
+            android:minHeight="44dp"
+            android:text="@string/btn_scan_any_card_ar"
+            android:textSize="13sp"
+            app:icon="@drawable/ic_scan_camera"
+            app:iconSize="18dp"
+            app:iconTint="@color/navy_deep" />
+    </LinearLayout>
+
+    <!-- Tracked Actions Dock (visible ONLY while physical visiting card is actively tracked) -->
+    <LinearLayout
+        android:id="@+id/layoutTrackedActions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#CC070B19"
+        android:orientation="vertical"
+        android:paddingHorizontal="12dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="14dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <TextView
+            android:id="@+id/tvTrackedCardSummary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:gravity="center"
+            android:text="Alex Johnson • Software Developer • Tech Solutions"
+            android:textColor="@color/accent_cyan"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTrackedCall"
+                    style="@style/Widget.Material3.Button"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="6dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="@string/action_call"
+                    android:textAllCaps="false"
+                    android:textColor="@color/navy_deep"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    app:backgroundTint="@color/accent_cyan"
+                    app:cornerRadius="12dp"
+                    app:icon="@drawable/ic_phone"
+                    app:iconSize="16dp"
+                    app:iconTint="@color/navy_deep" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTrackedEmail"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="6dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="@string/action_email"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp"
+                    app:backgroundTint="@color/surface_input"
+                    app:cornerRadius="12dp"
+                    app:icon="@drawable/ic_email"
+                    app:iconSize="16dp"
+                    app:iconTint="@color/accent_cyan"
+                    app:strokeColor="@color/border_glass_cyan" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTrackedWhatsApp"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="6dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="@string/action_whatsapp"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp"
+                    app:backgroundTint="@color/surface_input"
+                    app:cornerRadius="12dp"
+                    app:icon="@drawable/ic_whatsapp"
+                    app:iconSize="16dp"
+                    app:iconTint="@color/whatsapp_green"
+                    app:strokeColor="@color/whatsapp_green" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTrackedInstagram"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="6dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="@string/label_instagram"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp"
+                    app:backgroundTint="@color/surface_input"
+                    app:cornerRadius="12dp"
+                    app:icon="@drawable/ic_instagram"
+                    app:iconSize="16dp"
+                    app:iconTint="@color/instagram_pink"
+                    app:strokeColor="@color/instagram_pink" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTrackedLinkedin"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="6dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="@string/label_linkedin"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp"
+                    app:backgroundTint="@color/surface_input"
+                    app:cornerRadius="12dp"
+                    app:icon="@drawable/ic_linkedin"
+                    app:iconSize="16dp"
+                    app:iconTint="@color/linkedin_blue"
+                    app:strokeColor="@color/linkedin_blue" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTrackedFacebook"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="6dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="@string/label_facebook"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp"
+                    app:backgroundTint="@color/surface_input"
+                    app:cornerRadius="12dp"
+                    app:icon="@drawable/ic_facebook"
+                    app:iconSize="16dp"
+                    app:iconTint="@color/facebook_blue"
+                    app:strokeColor="@color/facebook_blue" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTrackedWebsite"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="6dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="@string/action_website"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp"
+                    app:backgroundTint="@color/surface_input"
+                    app:cornerRadius="12dp"
+                    app:icon="@drawable/ic_web"
+                    app:iconSize="16dp"
+                    app:iconTint="@color/accent_violet_bright"
+                    app:strokeColor="@color/border_glass_violet" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTrackedEdit"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="6dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="@string/ar_edit_details"
+                    android:textAllCaps="false"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp"
+                    app:backgroundTint="@color/surface_input"
+                    app:cornerRadius="12dp"
+                    app:icon="@drawable/ic_edit"
+                    app:iconSize="16dp"
+                    app:iconTint="@color/accent_violet_bright"
+                    app:strokeColor="@color/border_glass_violet" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTrackedSave"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:text="@string/ar_save_card"
+                    android:textAllCaps="false"
+                    android:textColor="@color/accent_cyan"
+                    android:textSize="12sp"
+                    app:backgroundTint="@color/surface_input"
+                    app:cornerRadius="12dp"
+                    app:icon="@drawable/ic_save"
+                    app:iconSize="16dp"
+                    app:iconTint="@color/accent_cyan"
+                    app:strokeColor="@color/border_glass_cyan" />
+            </LinearLayout>
+        </HorizontalScrollView>
+    </LinearLayout>
+
+    <!-- Permission / ARCore Error Fallback Overlay -->
+    <LinearLayout
+        android:id="@+id/layoutArUnavailable"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_gradient_main"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="28dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_ar_glass_panel"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <ImageView
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/ic_ar_cube"
+                app:tint="@color/accent_cyan" />
+
+            <TextView
+                android:id="@+id/tvArErrorTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                android:text="@string/permission_camera_title"
+                android:textColor="@color/text_primary"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvArErrorMessage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:lineSpacingExtra="3dp"
+                android:text="@string/permission_camera_desc"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnArErrorPrimary"
+                style="@style/Widget.SmartAR.PrimaryButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="@string/btn_grant_permission" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnArErrorSecondary"
+                style="@style/Widget.SmartAR.SecondaryButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/btn_open_settings" />
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/navy_deep">
+
+    <!-- Live CameraX Preview -->
+    <androidx.camera.view.PreviewView
+        android:id="@+id/previewView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:scaleType="fillCenter" />
+
+    <!-- Top HUD Bar -->
+    <LinearLayout
+        android:id="@+id/layoutCameraTop"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="18dp"
+        android:paddingBottom="12dp"
+        android:background="#88070B19"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_hud_chip"
+            android:contentDescription="@string/cancel"
+            android:padding="10dp"
+            android:src="@drawable/ic_back"
+            app:tint="@color/text_primary" />
+
+        <TextView
+            android:id="@+id/tvCameraTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/camera_title"
+            android:textColor="@color/text_primary"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/btnFlash"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_hud_chip"
+            android:contentDescription="Toggle Flashlight"
+            android:padding="10dp"
+            android:src="@drawable/ic_flash_off"
+            app:tint="@color/accent_cyan" />
+    </LinearLayout>
+
+    <!-- Visiting Card Alignment Guide Frame (approx 1.75 : 1 ratio) -->
+    <FrameLayout
+        android:id="@+id/viewScannerFrame"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="24dp"
+        android:background="@drawable/bg_scanner_frame"
+        app:layout_constraintBottom_toTopOf="@+id/tvCameraHint"
+        app:layout_constraintDimensionRatio="1.65:1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/layoutCameraTop">
+
+        <View
+            android:id="@+id/viewScanLaser"
+            android:layout_width="match_parent"
+            android:layout_height="3dp"
+            android:layout_marginHorizontal="12dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_scan_laser" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tvCameraHint"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="28dp"
+        android:layout_marginBottom="20dp"
+        android:background="@drawable/bg_hud_chip"
+        android:gravity="center"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="10dp"
+        android:text="@string/camera_hint"
+        android:textColor="@color/text_secondary"
+        android:textSize="13sp"
+        app:layout_constraintBottom_toTopOf="@+id/layoutCameraBottom"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <!-- Bottom Controls -->
+    <LinearLayout
+        android:id="@+id/layoutCameraBottom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#AA070B19"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingHorizontal="24dp"
+        android:paddingVertical="22dp"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnGallery"
+            style="@style/Widget.SmartAR.SecondaryButton"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:minHeight="48dp"
+            android:paddingHorizontal="16dp"
+            android:text="@string/btn_gallery"
+            android:textSize="13sp"
+            app:icon="@drawable/ic_gallery"
+            app:iconTint="@color/accent_cyan" />
+
+        <Space
+            android:layout_width="28dp"
+            android:layout_height="1dp" />
+
+        <ImageButton
+            android:id="@+id/btnCapture"
+            android:layout_width="74dp"
+            android:layout_height="74dp"
+            android:background="@drawable/bg_shutter_button"
+            android:contentDescription="@string/btn_capture"
+            android:padding="20dp"
+            android:src="@drawable/ic_scan_camera"
+            app:tint="@color/navy_deep" />
+
+        <Space
+            android:layout_width="28dp"
+            android:layout_height="1dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnManualEntryQuick"
+            style="@style/Widget.SmartAR.SecondaryButton"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:minHeight="48dp"
+            android:paddingHorizontal="14dp"
+            android:text="Manual"
+            android:textSize="13sp"
+            app:icon="@drawable/ic_edit"
+            app:iconTint="@color/accent_violet_bright" />
+    </LinearLayout>
+
+    <!-- Permission Denied Fallback Overlay -->
+    <LinearLayout
+        android:id="@+id/layoutPermissionDenied"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_gradient_main"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="28dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_ar_glass_panel"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <ImageView
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:contentDescription="@string/permission_camera_title"
+                android:src="@drawable/ic_scan_camera"
+                app:tint="@color/accent_cyan" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                android:text="@string/permission_camera_title"
+                android:textColor="@color/text_primary"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:lineSpacingExtra="3dp"
+                android:text="@string/permission_camera_desc"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnGrantPermission"
+                style="@style/Widget.SmartAR.PrimaryButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="@string/btn_grant_permission" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnOpenSettings"
+                style="@style/Widget.SmartAR.SecondaryButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/btn_open_settings" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDeniedGallery"
+                style="@style/Widget.SmartAR.SecondaryButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/btn_import_gallery"
+                app:icon="@drawable/ic_gallery"
+                app:iconTint="@color/accent_cyan" />
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Smart AR Visiting Card</string>
+    <string name="app_tagline">Scan Once, Connect Instantly</string>
+    <string name="app_version">Version 1.0 • College Mini-Project</string>
+
+    <!-- Home Screen -->
+    <string name="home_badge">ARCore Augmented Images + ML Kit OCR</string>
+    <string name="home_hero_desc">Start AR Scanner for genuine ARCore image-tracked 3D visiting cards, or use ML Kit OCR to extract details from any card.</string>
+    <string name="btn_start_ar_scanner">Start AR Scanner</string>
+    <string name="btn_scan_card">OCR Scan Any Card</string>
+    <string name="btn_saved_cards">My Saved Cards</string>
+    <string name="btn_about_project">About Project</string>
+    <string name="saved_count_format">%d Saved</string>
+    <string name="home_feature_ocr_title">Smart ML Kit OCR</string>
+    <string name="home_feature_ocr_desc">Detects name, role, company, phone, email, address &amp; socials.</string>
+    <string name="home_feature_ar_title">ARCore Image Anchor</string>
+    <string name="home_feature_ar_desc">Locks a 3D interactive contact panel directly onto the physical card.</string>
+
+    <!-- ARCore Augmented Images Scanner -->
+    <string name="ar_status_searching">Searching for visiting card...</string>
+    <string name="ar_status_detected">Card Detected • ARCore Anchored</string>
+    <string name="ar_status_lost">Tracking Lost • Point at Card</string>
+    <string name="ar_db_hint">Augmented Image Database Loading...</string>
+    <string name="ar_db_registered_format">ARCore Image DB Active (%d card registered)</string>
+    <string name="ar_searching_instruction">Point your camera steadily at the printed or displayed visiting card</string>
+    <string name="ar_lost_instruction">Tracking lost — point camera back at the visiting card to re-anchor</string>
+    <string name="ar_unsupported_title">ARCore Not Supported</string>
+    <string name="ar_unsupported_desc">This device does not support Google ARCore Augmented Images. You can still scan any visiting card using the ML Kit OCR Scanner.</string>
+    <string name="ar_install_required_title">Google Play Services for AR Required</string>
+    <string name="ar_install_required_desc">Please install or update Google Play Services for AR to run ARCore Augmented Images tracking, or use the ML Kit OCR Scanner.</string>
+    <string name="btn_use_ocr_scanner">Use ML Kit OCR Scanner</string>
+
+    <!-- Camera Screen -->
+    <string name="camera_title">Align Visiting Card</string>
+    <string name="camera_hint">Place the business card inside the glowing frame with clear lighting</string>
+    <string name="btn_capture">Capture Card</string>
+    <string name="btn_gallery">Gallery</string>
+    <string name="permission_camera_title">Camera Access Required</string>
+    <string name="permission_camera_desc">Camera permission is needed to preview and scan physical visiting cards in real time. You can also import a card photo from your gallery.</string>
+    <string name="btn_grant_permission">Grant Camera Permission</string>
+    <string name="btn_open_settings">Open App Settings</string>
+    <string name="btn_import_gallery">Import From Gallery</string>
+    <string name="msg_capture_failed">Could not capture image. Please try again.</string>
+
+    <!-- Processing Screen -->
+    <string name="processing_title">Analyzing Card...</string>
+    <string name="processing_step_init">Preparing captured card image...</string>
+    <string name="processing_step_ocr">Running Google ML Kit Text Recognition...</string>
+    <string name="processing_step_parse">Extracting contact &amp; social details...</string>
+    <string name="processing_no_text_title">No Clear Text Detected</string>
+    <string name="processing_no_text_desc">OCR could not read text from this image. Try scanning in brighter light or enter the details manually.</string>
+    <string name="btn_retake">Retake Photo</string>
+    <string name="btn_enter_manually">Enter Manually</string>
+
+    <!-- AR Display Screen -->
+    <string name="ar_mode_live">Live AR Camera</string>
+    <string name="ar_mode_snapshot">Card Snapshot</string>
+    <string name="ar_recenter">Recenter</string>
+    <string name="ar_save_card">Save Card</string>
+    <string name="ar_saved_badge">Saved Locally</string>
+    <string name="ar_edit_details">Edit Details</string>
+    <string name="ar_add_phone_contact">Add to Contacts</string>
+    <string name="ar_scan_again">Scan Again</string>
+    <string name="action_call">Call</string>
+    <string name="action_email">Email</string>
+    <string name="action_whatsapp">WhatsApp</string>
+    <string name="action_website">Website</string>
+    <string name="label_linkedin">LinkedIn</string>
+    <string name="label_instagram">Instagram</string>
+    <string name="label_facebook">Facebook</string>
+    <string name="label_whatsapp">WhatsApp</string>
+    <string name="confirm_add_contact_title">Add to Phone Contacts?</string>
+    <string name="confirm_add_contact_msg">This will open your phone\'s Contacts app pre-filled with %s so you can confirm and save it to your address book.</string>
+    <string name="confirm_continue">Continue</string>
+    <string name="cancel">Cancel</string>
+    <string name="msg_card_saved">Visiting card saved locally!</string>
+
+    <!-- Edit Card Screen -->
+    <string name="edit_title">Edit Contact Details</string>
+    <string name="hint_full_name">Full Name *</string>
+    <string name="hint_designation">Job Designation / Role</string>
+    <string name="hint_company">Company / Organization</string>
+    <string name="hint_phone">Phone Number</string>
+    <string name="hint_email">Email Address</string>
+    <string name="hint_website">Website URL</string>
+    <string name="hint_address">Office Address</string>
+    <string name="hint_whatsapp">WhatsApp Number / Link</string>
+    <string name="hint_linkedin">LinkedIn Profile / Handle</string>
+    <string name="hint_instagram">Instagram Handle / URL</string>
+    <string name="hint_facebook">Facebook Page / URL</string>
+    <string name="btn_save_changes">Save Card</string>
+    <string name="btn_view_ar">Save &amp; View in AR</string>
+    <string name="label_raw_ocr">View Raw OCR Text</string>
+    <string name="err_name_or_company_required">Please enter at least a name or company name.</string>
+    <string name="err_invalid_email">Please enter a valid email address.</string>
+    <string name="err_invalid_phone">Please enter a valid phone number (7–15 digits).</string>
+    <string name="err_invalid_website">Please enter a valid website URL (e.g., example.com).</string>
+
+    <!-- Saved Cards Screen -->
+    <string name="saved_cards_title">My Saved Cards</string>
+    <string name="search_cards_hint">Search by name, company, phone, email...</string>
+    <string name="empty_saved_title">No Saved Cards Yet</string>
+    <string name="empty_saved_desc">Scan any physical visiting card to extract details and save them securely on your device.</string>
+    <string name="btn_scan_first">Scan First Card</string>
+    <string name="confirm_delete_title">Delete Visiting Card?</string>
+    <string name="confirm_delete_msg">Remove %s from your saved cards? This cannot be undone.</string>
+    <string name="delete">Delete</string>
+    <string name="msg_card_deleted">Card deleted.</string>
+
+    <!-- About Screen -->
+    <string name="about_title">About Project</string>
+    <string name="about_objective_title">Project Objective</string>
+    <string name="about_objective_body">Smart AR Visiting Card combines genuine Google ARCore Augmented Images tracking with Google ML Kit OCR. Registered cards lock a 3D contact panel onto the physical card in real time, while any arbitrary card can be scanned via CameraX and ML Kit OCR.</string>
+    <string name="about_tech_title">Technology Stack</string>
+    <string name="about_workflow_title">System Workflow</string>
+    <string name="about_workflow_body">1. ARCore Session loads the Augmented Image Database and tracks the registered physical card pose.\n2. When detected, an ARCore Anchor attaches a 3D interactive contact panel directly over the card.\n3. Tracking follows the card as it moves and hides the panel if tracking is lost.\n4. For arbitrary unregistered cards, CameraX + Google ML Kit extracts text on-device.\n5. Users can tap Call, Email, WhatsApp, Instagram, LinkedIn, Facebook, Website, or save to SQLite.</string>
+    <string name="about_privacy_title">Local-First Privacy</string>
+    <string name="about_privacy_body">All AR tracking, OCR processing, and saved visiting cards stay stored locally on your Android device. Adding to system contacts happens only after explicit confirmation.</string>
+    <string name="about_sample_title">Registered ARCore Card Target</string>
+    <string name="about_sample_body">Alex Johnson\nSoftware Developer • Tech Solutions\nPhone: +1 555 010 1234\nEmail: alex@example.com\nWebsite: https://example.com/\nInstagram: https://instagram.com/\nLinkedIn: https://linkedin.com/</string>
+
+    <!-- Intent Error Messages -->
+    <string name="msg_no_valid_phone">No valid phone number available.</string>
+    <string name="msg_no_valid_email">No valid email address available.</string>
+    <string name="msg_no_valid_whatsapp">No WhatsApp or phone number available.</string>
+    <string name="msg_no_valid_website">No valid website URL available.</string>
+    <string name="msg_social_link_missing">Social link not available for this card.</string>
+    <string name="msg_no_dialer_app">No phone dialer app found.</string>
+    <string name="msg_no_email_app">No email app found on this device.</string>
+    <string name="msg_whatsapp_unavailable">WhatsApp or browser could not be opened.</string>
+    <string name="msg_no_browser_app">No browser app found to open this link.</string>
+    <string name="msg_no_contacts_app">No Contacts app found on this device.</string>
+
+    <!-- Dynamic Card Registration & Management -->
+    <string name="btn_register_new_card">Register New Card</string>
+    <string name="btn_registered_cards">Registered Cards</string>
+    <string name="registered_count_format">%d AR Cards</string>
+    <string name="register_card_title">Register New Card</string>
+    <string name="register_capture_title">Capture Card Image</string>
+    <string name="register_image_placeholder">Capture or choose a sharp visiting-card image for ARCore tracking</string>
+    <string name="btn_capture_photo">Capture Photo</string>
+    <string name="btn_pick_gallery">Pick Gallery</string>
+    <string name="btn_autofill_ocr">Auto-Fill Fields via ML Kit OCR</string>
+    <string name="btn_more_details">Optional Website &amp; Social Links</string>
+    <string name="btn_register_for_ar">Register Card for AR Tracking</string>
+    <string name="err_select_card_image">Please capture or select a visiting card image first.</string>
+    <string name="err_unsuitable_ar_image">Selected image is not suitable for ARCore tracking. Please use a sharper, higher-contrast card image.</string>
+    <string name="err_name_required">Please enter the person\'s full name.</string>
+    <string name="msg_card_registered_ar">Card registered! ARCore database will update automatically.</string>
+    <string name="registered_cards_title">Registered Cards</string>
+    <string name="search_registered_hint">Search registered AR cards...</string>
+    <string name="badge_default_sample">Default Sample</string>
+    <string name="confirm_delete_registered_title">Delete Registered Card?</string>
+    <string name="confirm_delete_registered_msg">Remove %s from the ARCore Augmented Images database?</string>
+    <string name="msg_registered_card_deleted">Registered card deleted and AR database queued for update.</string>
+
+    <!-- Universal AR Visiting Card Scanner -->
+    <string name="ar_universal_hint">Registered cards auto-lock, or align any new card and tap below</string>
+    <string name="btn_scan_any_card_ar">Scan Any Card in AR</string>
+    <string name="ar_status_ocr_processing">OCR Extracting Text • AR Waiting...</string>
+    <string name="ar_status_ar_rejected">OCR Saved • Card Unsuitable for 3D AR</string>
+    <string name="confirm_ocr_title">Review Scanned Contact</string>
+    <string name="confirm_ocr_subtitle">Edit extracted fields before registering for real-time AR tracking or saving.</string>
+    <string name="btn_save_and_track_ar">Save &amp; Track in AR</string>
+    <string name="btn_track_only_ar">Track in AR (Session)</string>
+    <string name="btn_save_contact_only">Save Contact Only</string>
+    <string name="btn_open_fallback_contact">Open Contact Card (Fallback)</string>
+    <string name="ar_db_preparing">Preparing ARCore Image Database...</string>
+</resources>

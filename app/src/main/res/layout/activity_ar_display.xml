@@ -1,0 +1,547 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/navy_deep">
+
+    <!-- Live CameraX feed behind the AR Overlay -->
+    <androidx.camera.view.PreviewView
+        android:id="@+id/arPreviewView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:scaleType="fillCenter" />
+
+    <!-- Fallback / Snapshot image background -->
+    <ImageView
+        android:id="@+id/ivSnapshotBackground"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/ar_mode_snapshot"
+        android:scaleType="centerCrop"
+        android:visibility="gone" />
+
+    <!-- Subtle AR dark tint for glassmorphic contrast while keeping camera visible -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#4D070B19" />
+
+    <!-- Top AR HUD Bar -->
+    <LinearLayout
+        android:id="@+id/layoutArTopBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="14dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="10dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/btnBackAr"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_hud_chip"
+            android:contentDescription="@string/cancel"
+            android:padding="9dp"
+            android:src="@drawable/ic_back"
+            app:tint="@color/text_primary" />
+
+        <TextView
+            android:id="@+id/tvArStatusChip"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="8dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_cyan_pill"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="7dp"
+            android:text="AR Spatial HUD Active"
+            android:textColor="@color/accent_cyan"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnToggleBgMode"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:minWidth="0dp"
+            android:paddingHorizontal="10dp"
+            android:text="@string/ar_mode_snapshot"
+            android:textAllCaps="false"
+            android:textColor="@color/text_primary"
+            android:textSize="11sp"
+            app:backgroundTint="@color/surface_glass_dark"
+            app:cornerRadius="12dp"
+            app:strokeColor="@color/border_glass_violet" />
+
+        <ImageButton
+            android:id="@+id/btnRecenterAr"
+            android:layout_width="38dp"
+            android:layout_height="38dp"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_hud_chip"
+            android:contentDescription="@string/ar_recenter"
+            android:padding="8dp"
+            android:src="@drawable/ic_refresh"
+            app:tint="@color/accent_cyan" />
+    </LinearLayout>
+
+    <!-- Scrollable Centered AR Floating Holographic Card -->
+    <ScrollView
+        android:id="@+id/scrollArOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingHorizontal="18dp"
+        android:paddingVertical="10dp"
+        app:layout_constraintBottom_toTopOf="@+id/layoutArBottomDock"
+        app:layout_constraintTop_toBottomOf="@+id/layoutArTopBar">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical">
+
+            <LinearLayout
+                android:id="@+id/arFloatingCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_ar_glass_panel"
+                android:elevation="12dp"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <!-- Header: Monogram Avatar + Name + Designation + Company -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvArAvatar"
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:background="@drawable/bg_avatar_circle"
+                        android:gravity="center"
+                        android:text="AR"
+                        android:textColor="@color/navy_deep"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvArName"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/text_primary"
+                            android:textSize="21sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvArDesignation"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textColor="@color/accent_cyan"
+                            android:textSize="13sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvArCompany"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:textColor="@color/accent_violet_bright"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <ImageView
+                        android:id="@+id/ivArSavedMark"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:contentDescription="@string/ar_saved_badge"
+                        android:src="@drawable/ic_check_circle"
+                        android:visibility="gone"
+                        app:tint="@color/status_success" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginVertical="14dp"
+                    android:background="@color/border_subtle" />
+
+                <!-- Contact Info Rows -->
+                <LinearLayout
+                    android:id="@+id/rowPhone"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingVertical="7dp">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="@string/action_call"
+                        android:src="@drawable/ic_phone"
+                        app:tint="@color/accent_cyan" />
+
+                    <TextView
+                        android:id="@+id/tvArPhone"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/rowEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingVertical="7dp">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="@string/action_email"
+                        android:src="@drawable/ic_email"
+                        app:tint="@color/accent_cyan" />
+
+                    <TextView
+                        android:id="@+id/tvArEmail"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/rowWebsite"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingVertical="7dp">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="@string/action_website"
+                        android:src="@drawable/ic_web"
+                        app:tint="@color/accent_cyan" />
+
+                    <TextView
+                        android:id="@+id/tvArWebsite"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:textColor="@color/accent_cyan"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/rowAddress"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top"
+                    android:orientation="horizontal"
+                    android:paddingVertical="7dp">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_marginTop="2dp"
+                        android:contentDescription="@string/hint_address"
+                        android:src="@drawable/ic_location"
+                        app:tint="@color/accent_violet_bright" />
+
+                    <TextView
+                        android:id="@+id/tvArAddress"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <!-- Primary 1-Tap Contact Action Buttons -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnActionCall"
+                        style="@style/Widget.Material3.Button"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
+                        android:layout_marginEnd="4dp"
+                        android:layout_weight="1"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:paddingHorizontal="4dp"
+                        android:text="@string/action_call"
+                        android:textAllCaps="false"
+                        android:textColor="@color/navy_deep"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@color/accent_cyan"
+                        app:cornerRadius="12dp"
+                        app:icon="@drawable/ic_phone"
+                        app:iconGravity="textTop"
+                        app:iconSize="16dp"
+                        app:iconTint="@color/navy_deep" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnActionEmail"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
+                        android:layout_marginHorizontal="4dp"
+                        android:layout_weight="1"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:paddingHorizontal="4dp"
+                        android:text="@string/action_email"
+                        android:textAllCaps="false"
+                        android:textColor="@color/text_primary"
+                        android:textSize="12sp"
+                        app:backgroundTint="@color/surface_input"
+                        app:cornerRadius="12dp"
+                        app:icon="@drawable/ic_email"
+                        app:iconGravity="textTop"
+                        app:iconSize="16dp"
+                        app:iconTint="@color/accent_cyan"
+                        app:strokeColor="@color/border_glass_cyan" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnActionWhatsApp"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
+                        android:layout_marginHorizontal="4dp"
+                        android:layout_weight="1"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:paddingHorizontal="4dp"
+                        android:text="@string/action_whatsapp"
+                        android:textAllCaps="false"
+                        android:textColor="@color/text_primary"
+                        android:textSize="11sp"
+                        app:backgroundTint="@color/surface_input"
+                        app:cornerRadius="12dp"
+                        app:icon="@drawable/ic_whatsapp"
+                        app:iconGravity="textTop"
+                        app:iconSize="16dp"
+                        app:iconTint="@color/whatsapp_green"
+                        app:strokeColor="@color/whatsapp_green" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnActionWebsite"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
+                        android:layout_marginStart="4dp"
+                        android:layout_weight="1"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:paddingHorizontal="4dp"
+                        android:text="@string/action_website"
+                        android:textAllCaps="false"
+                        android:textColor="@color/text_primary"
+                        android:textSize="12sp"
+                        app:backgroundTint="@color/surface_input"
+                        app:cornerRadius="12dp"
+                        app:icon="@drawable/ic_web"
+                        app:iconGravity="textTop"
+                        app:iconSize="16dp"
+                        app:iconTint="@color/accent_violet_bright"
+                        app:strokeColor="@color/border_glass_violet" />
+                </LinearLayout>
+
+                <!-- Social Media Links Row -->
+                <LinearLayout
+                    android:id="@+id/layoutSocialSection"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="SOCIAL PROFILES"
+                        android:textColor="@color/text_muted"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="start"
+                        android:orientation="horizontal">
+
+                        <ImageButton
+                            android:id="@+id/btnSocialLinkedin"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:layout_marginEnd="10dp"
+                            android:background="@drawable/bg_hud_chip"
+                            android:contentDescription="@string/label_linkedin"
+                            android:padding="10dp"
+                            android:src="@drawable/ic_linkedin"
+                            app:tint="@color/linkedin_blue" />
+
+                        <ImageButton
+                            android:id="@+id/btnSocialInstagram"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:layout_marginEnd="10dp"
+                            android:background="@drawable/bg_hud_chip"
+                            android:contentDescription="@string/label_instagram"
+                            android:padding="10dp"
+                            android:src="@drawable/ic_instagram"
+                            app:tint="@color/instagram_pink" />
+
+                        <ImageButton
+                            android:id="@+id/btnSocialFacebook"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:layout_marginEnd="10dp"
+                            android:background="@drawable/bg_hud_chip"
+                            android:contentDescription="@string/label_facebook"
+                            android:padding="10dp"
+                            android:src="@drawable/ic_facebook"
+                            app:tint="@color/facebook_blue" />
+
+                        <ImageButton
+                            android:id="@+id/btnSocialWhatsapp"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="@drawable/bg_hud_chip"
+                            android:contentDescription="@string/label_whatsapp"
+                            android:padding="10dp"
+                            android:src="@drawable/ic_whatsapp"
+                            app:tint="@color/whatsapp_green" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+        </FrameLayout>
+    </ScrollView>
+
+    <!-- Bottom AR Management Dock -->
+    <LinearLayout
+        android:id="@+id/layoutArBottomDock"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#CC070B19"
+        android:orientation="vertical"
+        android:paddingHorizontal="14dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="14dp"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnArSave"
+                style="@style/Widget.SmartAR.PrimaryButton"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:minHeight="46dp"
+                android:text="@string/ar_save_card"
+                android:textSize="13sp"
+                app:icon="@drawable/ic_save"
+                app:iconSize="18dp"
+                app:iconTint="@color/navy_deep" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnArEdit"
+                style="@style/Widget.SmartAR.SecondaryButton"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:minHeight="46dp"
+                android:text="@string/ar_edit_details"
+                android:textSize="13sp"
+                app:icon="@drawable/ic_edit"
+                app:iconSize="18dp"
+                app:iconTint="@color/accent_cyan" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnArAddPhoneContact"
+                style="@style/Widget.SmartAR.SecondaryButton"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:minHeight="44dp"
+                android:text="@string/ar_add_phone_contact"
+                android:textSize="12sp"
+                app:icon="@drawable/ic_person_add"
+                app:iconSize="17dp"
+                app:iconTint="@color/accent_violet_bright" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnArScanAgain"
+                style="@style/Widget.SmartAR.SecondaryButton"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:minHeight="44dp"
+                android:text="@string/ar_scan_again"
+                android:textSize="12sp"
+                app:icon="@drawable/ic_scan_camera"
+                app:iconSize="17dp"
+                app:iconTint="@color/accent_cyan" />
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Gradient Palette: Dark Navy & Deep Purple -->
+    <color name="navy_deep">#070B19</color>
+    <color name="navy_mid">#0F1733</color>
+    <color name="purple_deep">#1F1147</color>
+    <color name="purple_mid">#2D1863</color>
+
+    <!-- Accents: Cyan & Violet -->
+    <color name="accent_cyan">#00E5FF</color>
+    <color name="accent_cyan_soft">#3300E5FF</color>
+    <color name="accent_violet">#9D4EDD</color>
+    <color name="accent_violet_bright">#B87BFF</color>
+    <color name="accent_violet_soft">#339D4EDD</color>
+
+    <!-- Glassmorphic Surfaces -->
+    <color name="surface_glass_dark">#D40C132B</color>
+    <color name="surface_glass_card">#B8121B3D</color>
+    <color name="surface_card_solid">#141D3F</color>
+    <color name="surface_input">#17224A</color>
+    <color name="border_glass_cyan">#6600E5FF</color>
+    <color name="border_glass_violet">#559D4EDD</color>
+    <color name="border_subtle">#26FFFFFF</color>
+
+    <!-- Typography -->
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#B4C2E4</color>
+    <color name="text_muted">#7E8EB8</color>
+
+    <!-- Semantic / Brand Accents -->
+    <color name="status_success">#10B981</color>
+    <color name="status_warning">#F59E0B</color>
+    <color name="status_error">#EF4444</color>
+    <color name="whatsapp_green">#25D366</color>
+    <color name="linkedin_blue">#0A66C2</color>
+    <color name="instagram_pink">#E1306C</color>
+    <color name="facebook_blue">#1877F2</color>
+
+    <color name="transparent">#00000000</color>
+</resources>
