@@ -1,0 +1,10 @@
+.git
+.gradle
+app
+gradle
+build.gradle
+settings.gradle
+gradle.properties
+Smart-AR-Visiting-Card
+SmartARVisitingCard
+*.md
